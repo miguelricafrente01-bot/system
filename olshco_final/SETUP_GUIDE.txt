@@ -1,0 +1,71 @@
+============================================================
+OLSHCO MARKETING TRACKER — InfinityFree Deployment Guide
+============================================================
+
+STEP 1: CREATE INFINITYFREE ACCOUNT
+- Go to https://infinityfree.com
+- Sign up for free
+- Create a new hosting account
+- Note your domain (e.g. yourdomain.rf.gd or yourdomain.infinityfreeapp.com)
+
+STEP 2: CREATE DATABASE
+- Go to InfinityFree Control Panel
+- Click "MySQL Databases"
+- Create a new database (e.g. olshco)
+- Note: DB Name, DB User, DB Password, DB Host (e.g. sql200.infinityfree.com)
+
+STEP 3: EDIT config.php
+- Open includes/config.php
+- Replace these values:
+  DB_HOST → your MySQL host from InfinityFree
+  DB_NAME → epiz_XXXXXXX_olshco (full database name)
+  DB_USER → epiz_XXXXXXX_olshco (same as DB_NAME usually)
+  DB_PASS → your database password
+  APP_URL  → http://your-domain.rf.gd (your full domain)
+  SMTP_USER → your Gmail address (for emails)
+
+STEP 4: IMPORT DATABASE
+- Open phpMyAdmin from InfinityFree Control Panel
+- Select your database
+- Click "Import" tab
+- Upload database.sql
+- Click Go
+
+STEP 5: UPLOAD FILES
+- Use the InfinityFree File Manager OR use FTP (FileZilla)
+- Upload ALL files to: /htdocs/ folder
+- Make sure uploads/ folder exists and has write permissions (chmod 755)
+
+STEP 6: SET uploads/ PERMISSIONS
+- In File Manager, right-click uploads/ folder
+- Set permissions to 755
+
+STEP 7: TEST
+- Visit your domain: http://your-domain.rf.gd
+- Login: admin@olshco.edu / password
+- CHANGE THE PASSWORD IMMEDIATELY after first login!
+
+============================================================
+DEFAULT LOGIN CREDENTIALS (CHANGE AFTER FIRST LOGIN!)
+============================================================
+Admin: admin@olshco.edu  / password
+User:  user@olshco.edu   / password
+
+============================================================
+TROUBLESHOOTING
+============================================================
+- White page / 500 error → Check config.php DB settings
+- Can't upload images → Check uploads/ folder permissions (755)
+- Email not working → InfinityFree may not support mail(), use SMTP plugin
+- Session issues → Clear browser cookies and try again
+- Database error → Make sure you imported database.sql correctly
+
+============================================================
+FTP DETAILS (InfinityFree)
+============================================================
+FTP Host:     ftpupload.net
+FTP User:     epiz_XXXXXXX (your account username)
+FTP Pass:     your account password
+FTP Port:     21
+Upload to:    /htdocs/
+============================================================
